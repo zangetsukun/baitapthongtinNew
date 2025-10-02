@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body_block %}
+<div style=" margin-top:6%">
+    <div class="container mt-4" style=" margin-top:-6%">
+  <h2>{{ game.name }}</h2>
+  <img src="{{ game.img }}" alt="{{ game.name }}" style="width:400px">
+  <p><strong>Description:</strong> {{ game.description }}</p>
+  <p><strong>Streamer:</strong> {{ game.streamer }}</p>
+  <p><strong>Viewers:</strong> {{ game.viewers }}</p>
+  <p><strong>Category:</strong> {{ game.category }}</p>
+
+  <a href="{% url 'name_app:streams' %}" class="btn btn-secondary">Back to Streams</a>
+  <a href="{% url 'name_app:streams_update' pk=game.pk %}" class="btn btn-warning">Edit</a>
+  <a href="{% url 'name_app:streams_delete' pk=game.pk %}" class="btn btn-danger">Delete</a>
+</div>
+</div>
+{% endblock %}

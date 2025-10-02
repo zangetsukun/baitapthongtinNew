@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body_block %}
+ <div style=" margin-top: 6%">
+      <h4>{{ view.object|default:'Add New Stream' }}</h4>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Save</button>
+  </form>
+ </div>
+{% endblock %}
